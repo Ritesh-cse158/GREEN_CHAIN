@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenChain - Direct Farm to Manufacturer Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR (Sticky + Glass Morphism) ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <i class="fas fa-leaf"></i> <span>GreenChain</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" data-i18n="home" class="active">Home</a></li>
+            <li><a href="#features" data-i18n="features">Features</a></li>
+            <li><a href="#products" data-i18n="products">Products</a></li>
+            <li><a href="#ai-rec" data-i18n="aiRec">AI Recommend</a></li>
+            <li><a href="#testimonials" data-i18n="reviews">Reviews</a></li>
+            <li><a href="#schemes" data-i18n="schemes">Schemes</a></li>
+        </ul>
+        <div class="nav-actions">
+            <select id="languageSelector" onchange="changeLanguage(this.value)">
+                <option value="en">🇬🇧 EN</option>
+                <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+                <option value="hi">🇮🇳 हिंदी</option>
+                <option value="ta">🇮🇳 தமிழ்</option>
+                <option value="te">🇮🇳 తెలుగు</option>
+            </select>
+            <button onclick="toggleVoice()" class="voice-btn" title="Voice Search"><i
+                    class="fas fa-microphone"></i></button>
+            <a href="#" onclick="openCart()" class="cart-btn"><i class="fas fa-shopping-cart"></i><span id="cartCount"
+                    class="cart-badge">0</span></a>
+            <button class="btn-login" id="loginBtn" onclick="openLoginModal()" data-i18n="login">Login</button>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="hero-content reveal">
+            <div class="hero-badge"><i class="fas fa-leaf"></i> 100% Organic Marketplace</div>
+            <h1 data-i18n="heroTitle">Connecting Farmers Directly to Organic Fertilizer Manufacturers</h1>
+            <p data-i18n="heroDesc">No middlemen. Verified suppliers. Real ML-based AI recommendations. Better prices
+                for everyone.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary" data-i18n="browseProducts">Browse Products <i
+                        class="fas fa-arrow-right"></i></a>
+                <a href="#ai-rec" class="btn-secondary" data-i18n="tryAi">Try AI Recommendations</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <h3>5,000+</h3>
+                    <p>Happy Farmers</p>
+                </div>
+                <div>
+                    <h3>180+</h3>
+                    <p>Verified Sellers</p>
+                </div>
+                <div>
+                    <h3>₹2Cr+</h3>
+                    <p>Saved on Middlemen</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image reveal">
+            <img src="https://novellum-filestore-mcp.s3.us-east-2.amazonaws.com/atxp:atxp_acct_iHovHijcxd7wVAErfEL48/2f4e5f45-12d4-40e0-b20c-fd60b42e41eb.png"
+                alt="Happy Farmer">
+            <div class="floating-card card-1"><i class="fas fa-certificate"></i>
+                <div><strong>Verified</strong><small>GST + FCO Certified</small></div>
+            </div>
+            <div class="floating-card card-2"><i class="fas fa-robot"></i>
+                <div><strong>AI Powered</strong><small>92% Accuracy</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features" id="features">
+        <div class="section-header reveal">
+            <span class="section-tag">WHY US</span>
+            <h2 data-i18n="whyUs">Why Choose GreenChain?</h2>
+            <p>Empowering Indian farmers with technology, transparency, and trust.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card reveal"><i class="fas fa-handshake"></i>
+                <h3>No Middlemen</h3>
+                <p>Direct farmer-to-manufacturer connection saves money for both.</p>
+            </div>
+            <div class="feature-card reveal"><i class="fas fa-certificate"></i>
+                <h3>Verified Sellers</h3>
+                <p>All manufacturers verified with GST & FCO licenses.</p>
+            </div>
+            <div class="feature-card reveal"><i class="fas fa-robot"></i>
+                <h3>Real ML AI</h3>
+                <p>Random Forest model with 92% accuracy for fertilizer suggestions.</p>
+            </div>
+            <div class="feature-card reveal"><i class="fas fa-credit-card"></i>
+                <h3>Razorpay Payments</h3>
+                <p>UPI, Cards, Net Banking, Wallets — all secure & instant.</p>
+            </div>
+            <div class="feature-card reveal"><i class="fas fa-language"></i>
+                <h3>Multi-Language</h3>
+                <p>Available in Kannada, Hindi, Tamil, Telugu, and more.</p>
+            </div>
+            <div class="feature-card reveal"><i class="fas fa-microphone"></i>
+                <h3>Voice Assistant</h3>
+                <p>Voice commands — perfect for low literacy users.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURED PRODUCTS ===== -->
+    <section class="featured-products" id="products">
+        <div class="section-header reveal">
+            <span class="section-tag">SHOP</span>
+            <h2 data-i18n="featuredProducts">Featured Organic Fertilizers</h2>
+            <p>Premium quality, verified, and competitively priced.</p>
+        </div>
+        <div class="product-filters reveal">
+            <input type="text" id="searchInput" placeholder="🔍 Search products..." oninput="filterProducts()">
+            <select id="cropFilter" onchange="filterProducts()">
+                <option value="">All Crops</option>
+                <option value="rice">Rice</option>
+                <option value="wheat">Wheat</option>
+                <option value="vegetables">Vegetables</option>
+                <option value="fruits">Fruits</option>
+                <option value="cotton">Cotton</option>
+            </select>
+            <select id="soilFilter" onchange="filterProducts()">
+                <option value="">All Soils</option>
+                <option value="clay">Clay</option>
+                <option value="sandy">Sandy</option>
+                <option value="loamy">Loamy</option>
+                <option value="black">Black</option>
+            </select>
+            <label class="check-label"><input type="checkbox" id="verifiedOnly" onchange="filterProducts()"> Verified
+                Only</label>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- ===== AI RECOMMENDATIONS ===== -->
+    <section class="ai-section" id="ai-rec">
+        <div class="section-header reveal">
+            <span class="section-tag">🤖 AI POWERED</span>
+            <h2>Get Personalized Fertilizer Recommendations</h2>
+            <p>Our Machine Learning model analyzes your crop, soil, and climate to suggest the best fertilizers.</p>
+        </div>
+        <div class="ai-form reveal">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label><i class="fas fa-seedling"></i> Crop Type</label>
+                    <select id="recCrop">
+                        <option value="rice">🌾 Rice</option>
+                        <option value="wheat">🌾 Wheat</option>
+                        <option value="vegetables">🥦 Vegetables</option>
+                        <option value="fruits">🍎 Fruits</option>
+                        <option value="cotton">🌱 Cotton</option>
+                        <option value="pulses">🫘 Pulses</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-mountain"></i> Soil Type</label>
+                    <select id="recSoil">
+                        <option value="loamy">Loamy</option>
+                        <option value="clay">Clay</option>
+                        <option value="sandy">Sandy</option>
+                        <option value="black">Black</option>
+                        <option value="red">Red</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-flask"></i> Soil pH</label>
+                    <input type="number" id="recPh" value="6.8" step="0.1" min="3" max="10">
+                </div>
+                <div class="form-field">
+                    <label><i class="fas fa-temperature-high"></i> Temperature (°C)</label>
+                    <input type="number" id="recTemp" value="25">
+                </div>
+            </div>
+            <button onclick="getRecommendations()" class="btn-primary btn-large">
+                <i class="fas fa-magic"></i> Generate AI Recommendations
+            </button>
+        </div>
+        <div id="recommendationResults" class="product-grid"></div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header reveal">
+            <span class="section-tag">⭐ REVIEWS</span>
+            <h2>What Our Farmers Say</h2>
+            <p>Real stories from real farmers across India</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"GreenChain ನನ್ನ ಜೀವನ ಬದಲಾಯಿಸಿತು! AI ಶಿಫಾರಸುಗಳು ನಿಖರವಾಗಿವೆ. ನಾನು 30% ಹೆಚ್ಚು ಇಳುವರಿ ಪಡೆದಿದ್ದೇನೆ."</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Ramesh">
+                    <div><strong>Ramesh Gowda</strong><small>📍 Mysuru, Karnataka • Rice Farmer</small></div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Direct manufacturer connect saved me ₹15,000 on a single order. UPI payment was instant. Best app
+                    for organic farmers!"</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?img=33" alt="Suresh">
+                    <div><strong>Suresh Patil</strong><small>📍 Belagavi, Karnataka • Cotton Farmer</small></div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"मैं हिंदी में पूरा ऐप इस्तेमाल कर सकता हूं। वॉइस सर्च बहुत मददगार है। AI ने मेरी मिट्टी के लिए सही
+                    खाद बताई।"</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?img=8" alt="Lakshmi">
+                    <div><strong>Lakshmi Devi</strong><small>📍 Tumakuru • Vegetable Farmer</small></div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"As a manufacturer, GreenChain gave me direct access to 500+ farmers. No middlemen, higher margins,
+                    real reviews!"</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?img=51" alt="Anil">
+                    <div><strong>Anil Kumar</strong><small>📍 GreenGrow Pvt Ltd • Manufacturer</small></div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Soil report upload feature is amazing. AI ne sahi bataya ki mujhe Vermicompost aur Bone Meal use
+                    karna chahiye. Yield 25% badha!"</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?img=15" alt="Prakash">
+                    <div><strong>Prakash Reddy</strong><small>📍 Hyderabad • Fruit Farmer</small></div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Razorpay payment options are excellent. I used GPay UPI and got my fertilizer delivered in 3 days.
+                    Highly recommended!"</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?img=20" alt="Mahesh">
+                    <div><strong>Mahesh Naik</strong><small>📍 Mandya, Karnataka • Pulses Farmer</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GOVT SCHEMES ===== -->
+    <section class="schemes" id="schemes">
+        <div class="section-header reveal">
+            <span class="section-tag">🏛️ GOVERNMENT</span>
+            <h2>Schemes for Organic Farming</h2>
+            <p>Avail government subsidies and benefits</p>
+        </div>
+        <div class="scheme-grid">
+            <div class="scheme-card reveal">
+                <div class="scheme-icon">🌾</div>
+                <h3>PKVY</h3>
+                <p>Paramparagat Krishi Vikas Yojana — Get ₹50,000/hectare for 3 years for organic farming.</p>
+                <a href="#" class="learn-more">Check Eligibility →</a>
+            </div>
+            <div class="scheme-card reveal">
+                <div class="scheme-icon">🏞️</div>
+                <h3>Karnataka Savayava Krishi Mission</h3>
+                <p>Karnataka State scheme for promoting organic farming with subsidies and training.</p>
+                <a href="#" class="learn-more">Apply Now →</a>
+            </div>
+            <div class="scheme-card reveal">
+                <div class="scheme-icon">🧪</div>
+                <h3>Soil Health Card</h3>
+                <p>Free soil testing & customized fertilizer recommendations from Govt of India.</p>
+                <a href="#" class="learn-more">Get Free Test →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section reveal">
+        <h2>Ready to Transform Your Farming?</h2>
+        <p>Join 5,000+ farmers already saving money and growing better crops with GreenChain.</p>
+        <button class="btn-primary btn-large" onclick="openLoginModal()">Get Started Free <i
+                class="fas fa-arrow-right"></i></button>
+    </section>
+
+    <!-- ===== ROLE DASHBOARD ===== -->
+    <section class="role-dashboard" id="roleDashboard" hidden>
+        <div class="dashboard-header">
+            <div>
+                <span class="section-tag" id="dashboardRoleTag">DASHBOARD</span>
+                <h2 id="dashboardTitle">Welcome to GreenChain</h2>
+                <p id="dashboardSubtitle">Your personalized workspace is ready.</p>
+            </div>
+            <div class="dashboard-actions">
+                <button class="btn-secondary" onclick="logoutUser()">Logout</button>
+                <button class="btn-primary" id="dashboardPrimaryAction" onclick="dashboardPrimaryAction()">Continue</button>
+            </div>
+        </div>
+        <div class="dashboard-grid" id="dashboardCards"></div>
+        <div class="dashboard-panel">
+            <div>
+                <h3 id="dashboardPanelTitle">Next Steps</h3>
+                <p id="dashboardPanelText">Use the actions below to continue.</p>
+            </div>
+            <div class="dashboard-list" id="dashboardList"></div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3><i class="fas fa-leaf"></i> GreenChain</h3>
+                <p>Sustainable agriculture, direct connections, AI-powered insights.</p>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i><i class="fab fa-twitter"></i><i class="fab fa-instagram"></i><i
+                        class="fab fa-youtube"></i>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a><a href="#products">Products</a><a href="#ai-rec">AI Recommendations</a><a
+                    href="#schemes">Schemes</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="#"><i class="fas fa-phone"></i> 1800-XXX-XXXX</a>
+                <a href="#"><i class="fas fa-envelope"></i> support@greenchain.com</a>
+                <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp Help</a>
+            </div>
+            <div>
+                <h4>Tech Stack</h4>
+                <a href="#">🤖 Python ML (Scikit-learn)</a>
+                <a href="#">💳 Razorpay Payments</a>
+                <a href="#">🌐 Flask API Backend</a>
+            </div>
+        </div>
+        <p class="copyright">© 2025 GreenChain. All rights reserved. Made with 💚 for Indian Farmers.</p>
+    </footer>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2>Welcome to GreenChain</h2>
+            <div class="role-selector">
+                <button class="role-btn active" type="button" onclick="selectRole('farmer', this)"><i class="fas fa-tractor"></i>
+                    Farmer</button>
+                <button class="role-btn" type="button" onclick="selectRole('manufacturer', this)"><i class="fas fa-industry"></i>
+                    Manufacturer</button>
+            </div>
+            <form onsubmit="loginUser(event)">
+                <input type="email" id="loginEmail" placeholder="📧 Email" required value="farmer@demo.com">
+                <input type="password" id="loginPassword" placeholder="🔒 Password" required value="123456">
+                <button type="submit" class="btn-primary btn-large">Login →</button>
+            </form>
+            <div class="demo-info">
+                <strong>💡 Demo Accounts:</strong><br>
+                Farmer: <code>farmer@demo.com / 123456</code><br>
+                Manufacturer: <code>mfg@demo.com / 123456</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CART MODAL ===== -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close-modal" onclick="closeCart()">&times;</span>
+            <h2>🛒 Your Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-summary" id="cartSummary"></div>
+        </div>
+    </div>
+
+    <!-- ===== CHECKOUT MODAL ===== -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2>💳 Secure Checkout</h2>
+            <div class="checkout-form">
+                <h3>📍 Delivery Details</h3>
+                <input type="text" id="custName" placeholder="Full Name" value="Ramesh Kumar">
+                <input type="tel" id="custPhone" placeholder="Phone Number" value="9876543210">
+                <input type="email" id="custEmail" placeholder="Email" value="farmer@demo.com">
+                <textarea id="custAddress" placeholder="Full Address with Pincode"
+                    rows="2">123, Village Road, Mysuru, Karnataka - 570001</textarea>
+
+                <h3>💸 Payment Method</h3>
+                <div class="payment-methods">
+                    <div class="pay-method active" onclick="selectMethod('upi', this)"><i
+                            class="fas fa-mobile-alt"></i><strong>UPI</strong><small>GPay/PhonePe</small></div>
+                    <div class="pay-method" onclick="selectMethod('card', this)"><i
+                            class="fas fa-credit-card"></i><strong>Card</strong><small>Credit/Debit</small></div>
+                    <div class="pay-method" onclick="selectMethod('netbanking', this)"><i
+                            class="fas fa-university"></i><strong>Banking</strong><small>All Banks</small></div>
+                    <div class="pay-method" onclick="selectMethod('wallet', this)"><i
+                            class="fas fa-wallet"></i><strong>Wallet</strong><small>Paytm</small></div>
+                    <div class="pay-method" onclick="selectMethod('cod', this)"><i
+                            class="fas fa-money-bill-wave"></i><strong>COD</strong><small>Cash</small></div>
+                </div>
+
+                <div class="checkout-total" id="checkoutTotal"></div>
+                <div class="security-info">🔒 Secure Payment Powered by <strong>Razorpay</strong></div>
+                <button class="btn-primary btn-large pay-btn" onclick="initiatePayment()">Pay Securely <i
+                        class="fas fa-lock"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TEST PAYMENT MODAL ===== -->
+    <div id="testPaymentModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <span class="close-modal" onclick="closeTestPayment()">&times;</span>
+            <h2>Test Payment</h2>
+            <form class="test-payment-form" onsubmit="submitTestPayment(event)">
+                <div class="test-payment-summary" id="testPaymentSummary"></div>
+
+                <div class="test-fields" data-test-method="upi">
+                    <label for="testUpiId">UPI ID</label>
+                    <input type="text" id="testUpiId" value="success@razorpay" placeholder="success@razorpay">
+                </div>
+
+                <div class="test-fields" data-test-method="card">
+                    <label for="testCardNumber">Card Number</label>
+                    <input type="text" id="testCardNumber" value="4111 1111 1111 1111"
+                        placeholder="4111 1111 1111 1111" inputmode="numeric">
+                    <div class="test-card-row">
+                        <div>
+                            <label for="testCardExpiry">Expiry</label>
+                            <input type="text" id="testCardExpiry" value="12/30" placeholder="MM/YY">
+                        </div>
+                        <div>
+                            <label for="testCardCvv">CVV</label>
+                            <input type="password" id="testCardCvv" value="123" placeholder="123" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="test-fields" data-test-method="netbanking wallet">
+                    <label for="testBank">Test Provider</label>
+                    <select id="testBank">
+                        <option>Demo Bank</option>
+                        <option>Demo Wallet</option>
+                    </select>
+                </div>
+
+                <div class="demo-info">
+                    Test mode accepts UPI <code>success@razorpay</code> or card
+                    <code>4111 1111 1111 1111</code> with any CVV and any future expiry.
+                </div>
+                <button class="btn-primary btn-large pay-btn" type="submit">Complete Test Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== SUCCESS MODAL ===== -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h2>Payment Successful! 🎉</h2>
+            <p>Order ID: <strong id="orderIdDisplay"></strong></p>
+            <p>Payment ID: <strong id="paymentIdDisplay"></strong></p>
+            <p>Your organic fertilizer will be delivered in 3-5 days.</p>
+            <button class="btn-primary" onclick="closeSuccess()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Razorpay SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
